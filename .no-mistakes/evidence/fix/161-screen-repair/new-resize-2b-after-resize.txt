@@ -1,0 +1,38 @@
+             ·     ·                                                             ·                      
+          ✧                                                                       ·                     
+             ·                          ··    ·                                                         
+       °           ·            ·                                ·      ·                               
+                           ·                                                                           ·
+                                 ·        ·                                                             
+                                                                                           °            
+              ·                         g n h f  ·  c l a u d e                                       · 
+       ·                                                                                                
+                                                                                                 °      
+·                       ┏━╸┏━┓┏━┓╺┳┓   ┏┓╻╻┏━╸╻ ╻╺┳╸   ╻ ╻┏━┓╻ ╻┏━╸   ┏━╸╻ ╻┏┓╻        ⋆                
+                   ⋆    ┃╺┓┃ ┃┃ ┃ ┃┃   ┃┗┫┃┃╺┓┣━┫ ┃    ┣━┫┣━┫┃┏┛┣╸    ┣╸ ┃ ┃┃┗┫                         
+                        ┗━┛┗━┛┗━┛╺┻┛   ╹ ╹╹┗━┛╹ ╹ ╹    ╹ ╹╹ ╹┗┛ ┗━╸   ╹  ┗━┛╹ ╹                         
+  ·     °                                                                                 ·     ·       
+   °                              fix the red bugPROMPTJUMP and ship                                    
+         ✧                                                                                            ° 
+     ·         ·                                                                                        
+                                                                                                        
+                 ·                                                                 ·                    
+       °                  00:00:05 · 1/1 · 8 total · 5 in · 3 out · 0 commits                           
+                                                                                                  ·     
+            ⋆  ✧                                                                                        
+                                      max iterations reached (1)                               ⋆        
+          ·            claude exited with code 1: PWNED red okjump TAB CRbs done            ·           
+                                   tool failed: ERRJUMP stderr-tail                                     
+                                                                                                        
+      °                                                                                  ⋆              
+                   ·                              🌑                                              ✧     
+     °                                                                                                  
+           ·  ·                                                                                         
+                           ·  ·                                                  ·                      
+                                                                           ·                           ⋆
+                                  ·                                              ·                      
+                                                                                                        
+ ·                                                        ·                           ·                 
+                                                ·                                                       
+                                            [ctrl+c to exit]                                            
+                                                                                                        

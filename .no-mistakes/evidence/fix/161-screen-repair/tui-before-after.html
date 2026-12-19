@@ -1,0 +1,159 @@
+<!doctype html><meta charset=utf-8><title>gnhf #161 TUI evidence</title>
+<style>body{background:#111;color:#ddd;font-family:sans-serif}.p{display:inline-block;vertical-align:top;margin:8px}pre{background:#000;color:#cfc;font:12px/1.15 Menlo,monospace;padding:6px;border:1px solid #444}</style>
+<h2>gnhf issue 161: real CLI driven in a 110x40 pty, screens rendered by the pyte terminal emulator</h2><div class=p><h3>Hostile agent message + error + prompt, base a8157ac (before)</h3><pre>PWNED re                                                                                                      
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+        °                                                                                                     
+                                                                                                         ⋆    
+                                                                                                              
+ ·        °           ⋆                                                                                       
+                                                                                                              
+            ╱                                                                                                 
+  °        ╱                                                                                                  
+          ╱                                                                                          ·        
+         ╱                                                                                           ·        
+  jump T╱B Cbs done…                                                                                          
+       ╱                            4                                                                         
+                                                                                                              
+                                                                                                              
+                     ·                                                                                        
+                                                                                                              
+                           ok                                                                                 
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                        ·     
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                                                                                              
+                                               [ctrl+c to exit]                                               
+                                                                                                              </pre></div><div class=p><h3>Same input, this change 6a06d0a (after)</h3><pre>  °                         ·                         ·                            ··                         
+                                                                                             ·                
+                                      ·                                           ·                  ·       ⋆
+                                ·         ·                          ·                                        
+       ·                                   ·                                               ·                  
+          °                                                                             ·       ⋆    ·        
+                                      ·                                                        °           ⋆  
+    °               ⋆                                                                                         
+                                           g n h f  ·  c l a u d e                                        ·   
+                     ·                                                                  ⋆                     
+                                                                                                     ·    ·   
+                           ┏━╸┏━┓┏━┓╺┳┓   ┏┓╻╻┏━╸╻ ╻╺┳╸   ╻ ╻┏━┓╻ ╻┏━╸   ┏━╸╻ ╻┏┓╻              ⋆             
+                           ┃╺┓┃ ┃┃ ┃ ┃┃   ┃┗┫┃┃╺┓┣━┫ ┃    ┣━┫┣━┫┃┏┛┣╸    ┣╸ ┃ ┃┃┗┫          ·        ·        
+         ·                 ┗━┛┗━┛┗━┛╺┻┛   ╹ ╹╹┗━┛╹ ╹ ╹    ╹ ╹╹ ╹┗┛ ┗━╸   ╹  ┗━┛╹ ╹                        ·   
+                                                                                        ·                     
+                                     fix the red bugPROMPTJUMP and ship                                       
+                   ·                                                                    ⋆                     
+⋆  ·          ✧                                                                                               
+   ⋆                                                                                                          
+                                                                                                              
+                     ·       00:00:04 · 1/1 · 8 total · 5 in · 3 out · 0 commits               ° ·            
+   ·                                                                                       ·                  
+ ·                                                                                           ·                
+                                         max iterations reached (1)                                     °     
+  ⋆                   ·   claude exited with code 1: PWNED red okjump TAB CRbs done                           
+⋆       ⋆                             tool failed: ERRJUMP stderr-tail                                        
+                                                                                                              
+                                                                                                              
+                ·  ·                                 🌑                                                       
+                      °                                                                                       
+  ·                                                                                             ⋆             
+                                                                      ·                                       
+                                ·                                    ·                                        
+     ·               ·                                                                               ·        
+  ✧                                      ·   ·                                                    ·           
+                                      ·                                                    ·           ·      
+                                ·    ·                ·                                                       
+             °                         ·          ·                                              ⋆            
+                                               [ctrl+c to exit]                                               
+                                                                                                              </pre></div><div class=p><h3>After: stray output written to the pty by the agent</h3><pre>                               ·                                                                              
+ TTYGARBA E-TTYGARBAGE-TTYGARBAGE     ·   ·                ·          ·                                       
+  ✧            ·                           ·                     ·                               ·            
+                           ·                                                                  ·               
+                           ·                                                                                  
+                                                                                                              
+          ⋆    ·                                                                                           °  
+                    ⋆                                                                                         
+         ·                                 g n h f  ·  c l a u d e                          ⋆  ·              
+                 ·                                                                                            
+           ·      ·                                                                           ·               
+                           ┏━STRAY-OUTPUT-STRAY━╸╻ ╻╺┳╸   ╻ ╻┏━┓╻ ╻┏━╸   ┏━╸╻ ╻┏┓╻                 ·          
+        ·      ·           ┃╺┓┃ ┃┃ ┃ ┃┃   ┃┗┫┃┃╺┓┣━┫ ┃    ┣━┫┣━┫┃┏┛┣╸    ┣╸ ┃ ┃┃┗┫             ✧       ·      
+      ·                    ┗━┛┗━┛┗━┛╺┻┛   ╹ ╹╹┗━┛╹ ╹ ╹    ╹ ╹╹ ╹┗┛ ┗━╸   ╹  ┗━┛╹ ╹                            
+                                                                                                              
+   ⋆                                 fix the red bugPROMPTJUMP and ship                          ·            
+                                                                                         ·                    
+                 ⋆                                                                             ·              
+                                                                                                 ·            
+                                                                                                          ·   
+                             00:00:04 · 1/1 · 8 total · 5 in · 3 out · 0 commits           ⋆                  
+                                                                                                              
+                                                                                                              
+                                         max iterations reached (1)                                           
+               ·          claude exited with code 1: PWNED red okjump TAB CRbs done                       °   
+     ⋆                                tool failed: ERRJUMP stderr-tail                             ·          
+                                                                                                              
+                                                                                                    °         
+                                                     🌑                                                     ° 
+            °        ·                                                                                    ·   
+     ⋆                                                                                                ⋆       
+       ·           ·                                                                                 ·        
+                                                                                                              
+             ·           ·             ·                                                                      
+            ··                                                                                         ·      
+                         ·                                                                                    
+                     ·                                                                     ·                  
+                                                  ·        ·                       ·                         °
+                                               [ctrl+c to exit]                                               
+                                                                                                              </pre></div><div class=p><h3>After: same screen once Ctrl+L is pressed</h3><pre>                               ·                                                                              
+                                      ·   ·                ·          ·                                       
+  ✧            ·                           ·                     ·                               ·            
+                           ·                                                                  ·               
+                           ·                                                                                  
+                                     ·                                                                        
+          ⋆    ·                                                                                           °  
+                    ⋆                                                                                         
+         ·                                 g n h f  ·  c l a u d e                          ⋆  ·              
+                 ·                                                                                            
+           ·      ·                                                                           ·   ·           
+                           ┏━╸┏━┓┏━┓╺┳┓   ┏┓╻╻┏━╸╻ ╻╺┳╸   ╻ ╻┏━┓╻ ╻┏━╸   ┏━╸╻ ╻┏┓╻                 ·          
+        ·      ·           ┃╺┓┃ ┃┃ ┃ ┃┃   ┃┗┫┃┃╺┓┣━┫ ┃    ┣━┫┣━┫┃┏┛┣╸    ┣╸ ┃ ┃┃┗┫             ✧       ·      
+      ·                    ┗━┛┗━┛┗━┛╺┻┛   ╹ ╹╹┗━┛╹ ╹ ╹    ╹ ╹╹ ╹┗┛ ┗━╸   ╹  ┗━┛╹ ╹                            
+                                                                                                              
+   ⋆                                 fix the red bugPROMPTJUMP and ship                          ·            
+                                                                                         ·                    
+                 ⋆                                                                             ·              
+                                                                                                 ·            
+                                                                                                          ·   
+                             00:00:05 · 1/1 · 8 total · 5 in · 3 out · 0 commits           ⋆                  
+                                                                                                              
+                                                                                                              
+                                         max iterations reached (1)                                           
+               ·          claude exited with code 1: PWNED red okjump TAB CRbs done                       °   
+     ⋆                                tool failed: ERRJUMP stderr-tail                             ·          
+                                                                                                              
+                                                                                                    °         
+                                                     🌑                                                     ° 
+            °        ·                                                                                    ·   
+     ⋆                                                                                                ⋆       
+       ·           ·                                                                                 ·        
+                                                                                                              
+             ·           ·             ·                                                                      
+            ··                                                                                         ·      
+                         ·                                                                                    
+                     ·                                                                     ·                  
+                                                  ·        ·                       ·                         °
+                                               [ctrl+c to exit]                                               
+                                                                                                              </pre></div>
