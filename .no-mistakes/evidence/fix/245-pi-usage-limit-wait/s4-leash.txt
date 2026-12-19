@@ -1,0 +1,31 @@
+# scenario: s4-leash
+exit=0 elapsed=1s
+## git log
+21dd113 init
+## mock pi invocations
+{"t":"2026-12-19T13:20:17.947Z","call":1,"mode":"always-limit","argv":["--mode","json","--no-session"]}
+## exit summary (stdout tail, ANSI stripped)
+          °    °  
+                     [ctrl+c to stop, gnhf again to resume]                     
+                                                                                🌒
+╭────────────────────────────────────────────────────────────╮
+│ × gnhf stopped                                             │
+│   pi ran for 0s before: pi usage limit reached             │
+╰────────────────────────────────────────────────────────────╯
+  iterations      1 total       0 good       0 failed
+  tokens          0 total       0 in         0 out
+  branch diff     0 commits     +0           -0
+  files           0 added       0 updated    0 deleted
+  notes           /private/tmp/gnhf-pi-test-HmFQ/s4-leash/repo/.gnhf/runs/add-a-file-e03150/notes.md
+  debug log       /private/tmp/gnhf-pi-test-HmFQ/s4-leash/repo/.gnhf/runs/add-a-file-e03150/gnhf.log
+  next steps      git log --oneline 21dd11317c20..HEAD
+                  git diff --stat 21dd11317c20..HEAD
+                  gh pr create
+  too much        git push no-mistakes:
+  to review?      https://github.com/kunchenguid/no-mistakes
+## gnhf.log lifecycle events
+{"timestamp":"2026-12-19T13:20:17.702Z","pid":139,"event":"run:start","args":["add a file","--agent","pi","--prevent-sleep","off","--max-rate-limit-wait","30s","--max-iterations","1"],"runId":"add-a-file-e03150","runDir":"/private/tmp/gnhf-pi-test-HmFQ/s4-leash/repo/.gnhf/runs/add-a-file-e03150","agent":"pi","promptLength":10,"promptFromStdin":false,"startIteration":0,"maxIterations":1,"maxRateLimitWaitMs":30000,"preventSleep":false,"worktree":false,"worktreePath":null,"currentBranch":false,"push":false,"platform":"darwin","nodeVersion":"v22.22.0","gnhfVersion":"0.1.54"}
+{"timestamp":"2026-12-19T13:20:17.756Z","pid":139,"event":"iteration:start","iteration":1,"promptLength":2105,"consecutiveFailures":0,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"21dd11317c20692b525d80be250c2c2461974f25","branch":"gnhf/add-a-file-e03150","commitCount":0}}
+{"timestamp":"2026-12-19T13:20:17.954Z","pid":139,"event":"agent:run:error","iteration":1,"elapsedMs":196,"error":{"name":"RateLimitAgentError","message":"pi usage limit reached","cause":{"value":"pi reported error: Codex error: The usage limit has been reached"}}}
+{"timestamp":"2026-12-19T13:20:17.993Z","pid":139,"event":"rate-limit:wait:aborted","iteration":1,"message":"pi usage limit reached","resumeAt":null,"waitMs":60000,"totalWaitMs":0,"maxRateLimitWaitMs":30000}
+{"timestamp":"2026-12-19T13:20:17.993Z","pid":139,"event":"orchestrator:abort","reason":"maximum rate-limit wait exceeded (60000ms > 30000ms)","iteration":1,"consecutiveFailures":0}

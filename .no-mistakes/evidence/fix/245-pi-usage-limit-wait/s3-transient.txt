@@ -1,0 +1,35 @@
+# scenario: s3-transient
+exit=0 elapsed=182s
+## git log
+21dd113 init
+## mock pi invocations
+{"t":"2026-12-19T13:20:17.947Z","call":1,"mode":"transient","argv":["--mode","json","--no-session"]}
+{"t":"2026-12-19T13:21:18.333Z","call":2,"mode":"transient","argv":["--mode","json","--no-session"]}
+{"t":"2026-12-19T13:23:19.013Z","call":3,"mode":"transient","argv":["--mode","json","--no-session"]}
+## exit summary (stdout tail, ANSI stripped)
+�──────────────────────────────────────────────────────────────────────────────────╮
+│ × gnhf stopped                                                                              │
+│   pi ran for 3m 2s before: pi reported error: Codex error: rate limit exceeded, retry in 2s │
+╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+  iterations      3 total       0 good       3 failed
+  tokens          0 total       0 in         0 out
+  branch diff     0 commits     +0           -0
+  files           0 added       0 updated    0 deleted
+  notes           /private/tmp/gnhf-pi-test-HmFQ/s3-transient/repo/.gnhf/runs/add-a-file-e03150/notes.md
+  debug log       /private/tmp/gnhf-pi-test-HmFQ/s3-transient/repo/.gnhf/runs/add-a-file-e03150/gnhf.log
+  next steps      git log --oneline 21dd11317c20..HEAD
+                  git diff --stat 21dd11317c20..HEAD
+                  gh pr create
+  too much        git push no-mistakes:
+  to review?      https://github.com/kunchenguid/no-mistakes
+## gnhf.log lifecycle events
+{"timestamp":"2026-12-19T13:20:17.632Z","pid":142,"event":"iteration:start","iteration":1,"promptLength":2105,"consecutiveFailures":0,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"21dd11317c20692b525d80be250c2c2461974f25","branch":"gnhf/add-a-file-e03150","commitCount":0}}
+{"timestamp":"2026-12-19T13:20:17.954Z","pid":142,"event":"agent:run:error","iteration":1,"elapsedMs":320,"error":{"name":"Error","message":"pi reported error: Codex error: rate limit exceeded, retry in 2s"}}
+{"timestamp":"2026-12-19T13:20:17.993Z","pid":142,"event":"iteration:end","iteration":1,"elapsedMs":361,"success":false,"summary":"pi reported error: Codex error: rate limit exceeded, retry in 2s","keyChanges":0,"keyLearnings":0,"consecutiveFailures":1,"totalInputTokens":0,"totalOutputTokens":0,"tokensEstimated":false,"commitCount":0}
+{"timestamp":"2026-12-19T13:21:18.211Z","pid":142,"event":"iteration:start","iteration":2,"promptLength":2105,"consecutiveFailures":1,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"21dd11317c20692b525d80be250c2c2461974f25","branch":"gnhf/add-a-file-e03150","commitCount":0}}
+{"timestamp":"2026-12-19T13:21:18.339Z","pid":142,"event":"agent:run:error","iteration":2,"elapsedMs":128,"error":{"name":"Error","message":"pi reported error: Codex error: rate limit exceeded, retry in 2s"}}
+{"timestamp":"2026-12-19T13:21:18.381Z","pid":142,"event":"iteration:end","iteration":2,"elapsedMs":170,"success":false,"summary":"pi reported error: Codex error: rate limit exceeded, retry in 2s","keyChanges":0,"keyLearnings":0,"consecutiveFailures":2,"totalInputTokens":0,"totalOutputTokens":0,"tokensEstimated":false,"commitCount":0}
+{"timestamp":"2026-12-19T13:23:18.917Z","pid":142,"event":"iteration:start","iteration":3,"promptLength":2105,"consecutiveFailures":2,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"21dd11317c20692b525d80be250c2c2461974f25","branch":"gnhf/add-a-file-e03150","commitCount":0}}
+{"timestamp":"2026-12-19T13:23:19.021Z","pid":142,"event":"agent:run:error","iteration":3,"elapsedMs":103,"error":{"name":"Error","message":"pi reported error: Codex error: rate limit exceeded, retry in 2s"}}
+{"timestamp":"2026-12-19T13:23:19.155Z","pid":142,"event":"iteration:end","iteration":3,"elapsedMs":238,"success":false,"summary":"pi reported error: Codex error: rate limit exceeded, retry in 2s","keyChanges":0,"keyLearnings":0,"consecutiveFailures":3,"totalInputTokens":0,"totalOutputTokens":0,"tokensEstimated":false,"commitCount":0}
+{"timestamp":"2026-12-19T13:23:19.156Z","pid":142,"event":"orchestrator:abort","reason":"max iterations reached (3)","iteration":3,"consecutiveFailures":3}

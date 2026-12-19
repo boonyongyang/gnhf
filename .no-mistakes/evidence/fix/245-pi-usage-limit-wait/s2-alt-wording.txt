@@ -1,0 +1,33 @@
+# scenario: s2-alt-wording
+exit=0 elapsed=61s
+## git log
+2543109 gnhf 1: did work 2
+21dd113 init
+## mock pi invocations
+{"t":"2026-12-19T13:20:17.947Z","call":1,"mode":"limit-then-ok","argv":["--mode","json","--no-session"]}
+{"t":"2026-12-19T13:21:18.333Z","call":2,"mode":"limit-then-ok","argv":["--mode","json","--no-session"]}
+## exit summary (stdout tail, ANSI stripped)
+[0m🌓·🌔·100🌕·🌖     working...                           🌘
+╭────────────────────────────────────────────────────────────╮
+│ × gnhf stopped                                             │
+│   pi ran for 1m 0s before: max iterations reached (1)      │
+╰────────────────────────────────────────────────────────────╯
+  iterations      1 total       1 good       0 failed
+  tokens          15 total      10 in        5 out
+  branch diff     1 commit      +1           -0
+  files           1 added       0 updated    0 deleted
+  notes           /private/tmp/gnhf-pi-test-HmFQ/s2-alt-wording/repo/.gnhf/runs/add-a-file-e03150/notes.md
+  debug log       /private/tmp/gnhf-pi-test-HmFQ/s2-alt-wording/repo/.gnhf/runs/add-a-file-e03150/gnhf.log
+  next steps      git log --oneline 21dd11317c20..HEAD
+                  git diff --stat 21dd11317c20..HEAD
+                  gh pr create
+  too much        git push no-mistakes:
+  to review?      https://github.com/kunchenguid/no-mistakes
+## gnhf.log lifecycle events
+{"timestamp":"2026-12-19T13:20:17.679Z","pid":140,"event":"iteration:start","iteration":1,"promptLength":2105,"consecutiveFailures":0,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"21dd11317c20692b525d80be250c2c2461974f25","branch":"gnhf/add-a-file-e03150","commitCount":0}}
+{"timestamp":"2026-12-19T13:20:17.954Z","pid":140,"event":"agent:run:error","iteration":1,"elapsedMs":274,"error":{"name":"RateLimitAgentError","message":"pi usage limit reached","cause":{"value":"pi reported error: You have hit your usage limit. Try again later."}}}
+{"timestamp":"2026-12-19T13:20:17.993Z","pid":140,"event":"rate-limit:wait:start","iteration":1,"message":"pi usage limit reached","resumeAt":null,"waitMs":60000,"consecutiveRateLimitWaits":1}
+{"timestamp":"2026-12-19T13:21:18.000Z","pid":140,"event":"rate-limit:wait:end","iteration":1,"stopRequested":false}
+{"timestamp":"2026-12-19T13:21:18.211Z","pid":140,"event":"iteration:start","iteration":1,"promptLength":2105,"consecutiveFailures":0,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"21dd11317c20692b525d80be250c2c2461974f25","branch":"gnhf/add-a-file-e03150","commitCount":0}}
+{"timestamp":"2026-12-19T13:21:18.424Z","pid":140,"event":"iteration:end","iteration":1,"elapsedMs":213,"success":true,"summary":"did work 2","keyChanges":1,"keyLearnings":0,"consecutiveFailures":0,"totalInputTokens":10,"totalOutputTokens":5,"tokensEstimated":false,"commitCount":1}
+{"timestamp":"2026-12-19T13:21:18.425Z","pid":140,"event":"orchestrator:abort","reason":"max iterations reached (1)","iteration":1,"consecutiveFailures":0}

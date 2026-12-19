@@ -1,0 +1,35 @@
+# scenario: b1-base-limit
+exit=0 elapsed=181s
+## git log
+b755fe5 init
+## mock pi invocations
+{"t":"2026-12-19T13:23:55.664Z","call":1,"mode":"always-limit","argv":["--mode","json","--no-session"]}
+{"t":"2026-12-19T13:24:55.877Z","call":2,"mode":"always-limit","argv":["--mode","json","--no-session"]}
+{"t":"2026-12-19T13:26:56.306Z","call":3,"mode":"always-limit","argv":["--mode","json","--no-session"]}
+## exit summary (stdout tail, ANSI stripped)
+��─────────────────────────────────────────────────────────────────────────────────╮
+│ × gnhf stopped                                                                              │
+│   pi ran for 3m 0s before: pi reported error: Codex error: The usage limit has been reached │
+╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+  iterations      3 total       0 good       3 failed
+  tokens          0 total       0 in         0 out
+  branch diff     0 commits     +0           -0
+  files           0 added       0 updated    0 deleted
+  notes           /private/tmp/gnhf-pi-test-HmFQ/b1-base-limit/repo/.gnhf/runs/add-a-file-e03150/notes.md
+  debug log       /private/tmp/gnhf-pi-test-HmFQ/b1-base-limit/repo/.gnhf/runs/add-a-file-e03150/gnhf.log
+  next steps      git log --oneline b755fe55392c..HEAD
+                  git diff --stat b755fe55392c..HEAD
+                  gh pr create
+  too much        git push no-mistakes:
+  to review?      https://github.com/kunchenguid/no-mistakes
+## gnhf.log lifecycle events
+{"timestamp":"2026-12-19T13:23:55.632Z","pid":5857,"event":"iteration:start","iteration":1,"promptLength":2105,"consecutiveFailures":0,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"b755fe55392c40279051587a856f1ef8c7219294","branch":"gnhf/add-a-file-e03150","commitCount":0}}
+{"timestamp":"2026-12-19T13:23:55.670Z","pid":5857,"event":"agent:run:error","iteration":1,"elapsedMs":36,"error":{"name":"Error","message":"pi reported error: Codex error: The usage limit has been reached"}}
+{"timestamp":"2026-12-19T13:23:55.701Z","pid":5857,"event":"iteration:end","iteration":1,"elapsedMs":69,"success":false,"summary":"pi reported error: Codex error: The usage limit has been reached","keyChanges":0,"keyLearnings":0,"consecutiveFailures":1,"totalInputTokens":0,"totalOutputTokens":0,"tokensEstimated":false,"commitCount":0}
+{"timestamp":"2026-12-19T13:24:55.821Z","pid":5857,"event":"iteration:start","iteration":2,"promptLength":2105,"consecutiveFailures":1,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"b755fe55392c40279051587a856f1ef8c7219294","branch":"gnhf/add-a-file-e03150","commitCount":0}}
+{"timestamp":"2026-12-19T13:24:55.934Z","pid":5857,"event":"agent:run:error","iteration":2,"elapsedMs":112,"error":{"name":"Error","message":"pi reported error: Codex error: The usage limit has been reached"}}
+{"timestamp":"2026-12-19T13:24:56.176Z","pid":5857,"event":"iteration:end","iteration":2,"elapsedMs":354,"success":false,"summary":"pi reported error: Codex error: The usage limit has been reached","keyChanges":0,"keyLearnings":0,"consecutiveFailures":2,"totalInputTokens":0,"totalOutputTokens":0,"tokensEstimated":false,"commitCount":0}
+{"timestamp":"2026-12-19T13:26:56.260Z","pid":5857,"event":"iteration:start","iteration":3,"promptLength":2105,"consecutiveFailures":2,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"b755fe55392c40279051587a856f1ef8c7219294","branch":"gnhf/add-a-file-e03150","commitCount":0}}
+{"timestamp":"2026-12-19T13:26:56.311Z","pid":5857,"event":"agent:run:error","iteration":3,"elapsedMs":51,"error":{"name":"Error","message":"pi reported error: Codex error: The usage limit has been reached"}}
+{"timestamp":"2026-12-19T13:26:56.351Z","pid":5857,"event":"iteration:end","iteration":3,"elapsedMs":91,"success":false,"summary":"pi reported error: Codex error: The usage limit has been reached","keyChanges":0,"keyLearnings":0,"consecutiveFailures":3,"totalInputTokens":0,"totalOutputTokens":0,"tokensEstimated":false,"commitCount":0}
+{"timestamp":"2026-12-19T13:26:56.352Z","pid":5857,"event":"orchestrator:abort","reason":"max iterations reached (3)","iteration":3,"consecutiveFailures":3}
